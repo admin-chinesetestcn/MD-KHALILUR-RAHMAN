@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md Khalilur Rahman – Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1B2E45;
+    --accent: #C8963E;
+    --accent-light: #F0D5A0;
+    --text-dark: #1a1a2e;
+    --text-mid: #4a5568;
+    --text-light: #718096;
+    --white: #ffffff;
+    --off-white: #F9F7F4;
+    --border: #e2ddd5;
+    --sidebar-width: 280px;
+  }
+
+  html { font-size: 14px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #e8e4de;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .page {
+    width: 860px;
+    min-height: 1100px;
+    background: var(--white);
+    display: flex;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.18), 0 4px 16px rgba(0,0,0,0.10);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: var(--sidebar-width);
+    background: var(--navy);
+    padding: 48px 28px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .sidebar::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 120px;
+    background: linear-gradient(to top, rgba(200,150,62,0.12), transparent);
+  }
+
+  .avatar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent) 0%, #e8b46a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--navy);
+    border: 4px solid rgba(200,150,62,0.4);
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+
+  .name-block { text-align: center; }
+  .name-block h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+    letter-spacing: 0.3px;
+  }
+  .name-block .title-tag {
+    display: inline-block;
+    margin-top: 8px;
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    border-radius: 20px;
+  }
+
+  .sidebar-section { display: flex; flex-direction: column; gap: 12px; }
+  .sidebar-section h3 {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(200,150,62,0.25);
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: rgba(255,255,255,0.75);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .contact-item .icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    background: rgba(200,150,62,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .contact-item .icon svg { width: 10px; height: 10px; fill: var(--accent); }
+
+  .skill-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .skill-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 400;
+  }
+  .skill-label span { color: var(--accent); font-size: 10px; }
+  .skill-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #e8b46a);
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  .lang-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.75);
+  }
+  .lang-dots { display: flex; gap: 4px; }
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+  }
+  .dot.active { background: var(--accent); }
+
+  /* MAIN */
+  .main {
+    flex: 1;
+    padding: 48px 40px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    background: var(--off-white);
+  }
+
+  .main-header {
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 20px;
+  }
+  .main-header .greeting {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .main-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.1;
+  }
+  .main-header p {
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    max-width: 480px;
+  }
+
+  .section { display: flex; flex-direction: column; gap: 14px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-title .dot-accent {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* EDUCATION */
+  .edu-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 16px 18px;
+    position: relative;
+  }
+  .edu-card .degree {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .edu-card .institution {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+  .edu-card .meta {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+  .badge {
+    position: absolute;
+    top: 14px; right: 14px;
+    background: rgba(13,27,42,0.07);
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* EXPERIENCE */
+  .exp-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .exp-timeline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding-top: 4px;
+  }
+  .exp-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--white);
+    flex-shrink: 0;
+  }
+  .exp-line {
+    width: 1px;
+    flex: 1;
+    min-height: 30px;
+    background: var(--border);
+    margin: 3px 0;
+  }
+  .exp-content { flex: 1; }
+  .exp-content .role {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .exp-content .company {
+    font-size: 11.5px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 1px;
+  }
+  .exp-content .period {
+    font-size: 10.5px;
+    color: var(--text-light);
+    margin-top: 2px;
+    margin-bottom: 6px;
+  }
+  .exp-content ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .exp-content ul li {
+    font-size: 11.5px;
+    color: var(--text-mid);
+    line-height: 1.5;
+    padding-left: 12px;
+    position: relative;
+  }
+  .exp-content ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 9px;
+    top: 2px;
+  }
+
+  /* SKILLS GRID */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .skill-pill {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 11.5px;
+    color: var(--navy);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .skill-pill .pill-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* PROJECTS */
+  .project-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .project-card .proj-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .project-card .proj-desc {
+    font-size: 11.5px;
+    color: var(--text-mid);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  /* PRINT */
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; width: 100%; }
+    .no-print { display: none; }
+  }
+
+  /* PRINT BUTTON */
+  .print-btn {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(13,27,42,0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+    z-index: 100;
+  }
+  .print-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(13,27,42,0.4); }
+  .print-btn:active { transform: scale(0.97); }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="avatar-wrap">
+      <div class="avatar">MK</div>
+      <div class="name-block">
+        <h1>Md Khalilur<br>Rahman</h1>
+        <span class="title-tag">ECE Graduate</span>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="sidebar-section">
+      <h3>Contact</h3>
+
+      <div class="contact-item">
+        <div class="icon">
+          <svg viewBox="0 0 16 16"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3z"/></svg>
+        </div>
+        <span>Md Khalilur Rahman</span>
+      </div>
+
+      <div class="contact-item">
+        <div class="icon">
+          <svg viewBox="0 0 16 16"><path d="M2 2h12a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm6 5L3 4H2v1l6 4 6-4V4h-1L8 7z"/></svg>
+        </div>
+        <span>khalilurrahman@email.com</span>
+      </div>
+
+      <div class="contact-item">
+        <div class="icon">
+          <svg viewBox="0 0 16 16"><path d="M3 2a1 1 0 0 1 1-1h2.5a1 1 0 0 1 .97.757l.5 2A1 1 0 0 1 7.4 4.9l-.9.6a8.1 8.1 0 0 0 4 4l.6-.9a1 1 0 0 1 1.143-.57l2 .5A1 1 0 0 1 15 9.5V12a1 1 0 0 1-1 1C6.4 13 3 7 3 4V2z"/></svg>
+        </div>
+        <span>+91 XXXXX XXXXX</span>
+      </div>
+
+      <div class="contact-item">
+        <div class="icon">
+          <svg viewBox="0 0 16 16"><path d="M8 1C5.24 1 3 3.24 3 6c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+        </div>
+        <span>Sikkim, India</span>
+      </div>
+    </div>
+
+    <!-- Technical Skills -->
+    <div class="sidebar-section">
+      <h3>Technical Skills</h3>
+
+      <div class="skill-item">
+        <div class="skill-label"><span style="color:rgba(255,255,255,0.85)">Microsoft Word</span><span>Expert</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span style="color:rgba(255,255,255,0.85)">Microsoft Excel</span><span>Proficient</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span style="color:rgba(255,255,255,0.85)">Circuit Design</span><span>Good</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span style="color:rgba(255,255,255,0.85)">PCB Layout</span><span>Good</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:68%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span style="color:rgba(255,255,255,0.85)">MATLAB / Simulink</span><span>Moderate</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-label"><span style="color:rgba(255,255,255,0.85)">C / Embedded C</span><span>Moderate</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:58%"></div></div>
+      </div>
+    </div>
+
+    <!-- Languages -->
+    <div class="sidebar-section">
+      <h3>Languages</h3>
+      <div class="lang-item">
+        <span>Bengali</span>
+        <div class="lang-dots">
+          <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div>
+        </div>
+      </div>
+      <div class="lang-item">
+        <span>Hindi</span>
+        <div class="lang-dots">
+          <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot"></div>
+        </div>
+      </div>
+      <div class="lang-item">
+        <span>English</span>
+        <div class="lang-dots">
+          <div class="dot active"></div><div class="dot active"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <div class="main-header">
+      <div class="greeting">Electronics &amp; Communication Engineer</div>
+      <h2>Khalilur Rahman</h2>
+      <p>
+        Motivated B.Tech graduate in Electronics &amp; Communication Engineering with a PDGC from Sikkim Global Technical University. Skilled in circuit design, communication systems, and office productivity tools. Eager to contribute to a dynamic engineering team and grow through hands-on technical work.
+      </p>
+    </div>
+
+    <!-- Education -->
+    <div class="section">
+      <div class="section-title">
+        <div class="dot-accent"></div>
+        Education
+      </div>
+
+      <div class="edu-card">
+        <span class="badge">B.Tech</span>
+        <div class="degree">Bachelor of Technology – Electronics &amp; Communication Engineering</div>
+        <div class="institution">Sikkim Global Technical University (SGTU)</div>
+        <div class="meta">Sikkim, India &nbsp;·&nbsp; Graduated 2024</div>
+      </div>
+
+      <div class="edu-card">
+        <span class="badge">PDGC</span>
+        <div class="degree">Post Diploma Graduate Certificate (PDGC) – ECE</div>
+        <div class="institution">Sikkim Global Technical University (SGTU)</div>
+        <div class="meta">Sikkim, India &nbsp;·&nbsp; Completed 2024</div>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="section">
+      <div class="section-title">
+        <div class="dot-accent"></div>
+        Experience &amp; Training
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-timeline">
+          <div class="exp-dot"></div>
+          <div class="exp-line"></div>
+        </div>
+        <div class="exp-content">
+          <div class="role">Industrial Training / Internship</div>
+          <div class="company">Electronics &amp; Communication Department, SGTU</div>
+          <div class="period">During B.Tech Program</div>
+          <ul>
+            <li>Worked on analog and digital circuit design under faculty supervision.</li>
+            <li>Assisted in laboratory experiments related to signal processing and communication systems.</li>
+            <li>Prepared technical reports using Microsoft Word and maintained data sheets in Excel.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-timeline">
+          <div class="exp-dot"></div>
+        </div>
+        <div class="exp-content">
+          <div class="role">Academic Project Lead</div>
+          <div class="company">Final Year Project – Sikkim Global Technical University</div>
+          <div class="period">2023 – 2024</div>
+          <ul>
+            <li>Led a team of 3 to design and implement a final-year ECE project.</li>
+            <li>Coordinated documentation, scheduling, and presentation using MS Office tools.</li>
+            <li>Presented project results to faculty panel with technical diagrams and analysis.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key Skills -->
+    <div class="section">
+      <div class="section-title">
+        <div class="dot-accent"></div>
+        Core Competencies
+      </div>
+      <div class="skills-grid">
+        <div class="skill-pill"><div class="pill-dot"></div>Circuit Analysis</div>
+        <div class="skill-pill"><div class="pill-dot"></div>Digital Electronics</div>
+        <div class="skill-pill"><div class="pill-dot"></div>Signal Processing</div>
+        <div class="skill-pill"><div class="pill-dot"></div>Communication Systems</div>
+        <div class="skill-pill"><div class="pill-dot"></div>Microcontrollers</div>
+        <div class="skill-pill"><div class="pill-dot"></div>PCB Design</div>
+        <div class="skill-pill"><div class="pill-dot"></div>MS Word &amp; Excel</div>
+        <div class="skill-pill"><div class="pill-dot"></div>Technical Writing</div>
+        <div class="skill-pill"><div class="pill-dot"></div>Team Collaboration</div>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="section">
+      <div class="section-title">
+        <div class="dot-accent"></div>
+        Academic Projects
+      </div>
+      <div class="project-card">
+        <div class="proj-title">Final Year Project – ECE (B.Tech)</div>
+        <div class="proj-desc">Designed and implemented a practical ECE project involving hardware circuit design, component testing, and system integration. Documented the entire process using MS Word and Excel for data analysis and reporting.</div>
+      </div>
+      <div class="project-card">
+        <div class="proj-title">PDGC Applied Project – Communication Systems</div>
+        <div class="proj-desc">Completed an applied project as part of the PDGC program focusing on communication system concepts, including modulation techniques and signal transmission analysis using MATLAB simulation tools.</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<button class="print-btn no-print" onclick="window.print()">🖨 Print / Save PDF</button>
+
+<script>
+  // Animate skill bars on load
+  window.addEventListener('load', () => {
+    const fills = document.querySelectorAll('.skill-fill');
+    fills.forEach(el => {
+      const w = el.style.width;
+      el.style.width = '0';
+      setTimeout(() => { el.style.width = w; }, 300);
+    });
+  });
+</script>
+</body>
+</html>
